@@ -1,0 +1,106 @@
+# Default values for alertmanager-icinga-bridge.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+
+image:
+  registry: ghcr.io/netways
+  repository: alertmanager-icinga-bridge
+  tag: 1.1.1
+  pullPolicy: IfNotPresent
+  # username:
+  # password:
+  # existingPullSecret: my-image-pull-secret
+
+nameOverride: ""
+fullnameOverride: ""
+
+# Required configuration
+# These have no defaults on purpose: helm install fails if one is missing.
+# Quote password/token values, otherwise YAML may turn e.g. yes/on/123 into a bool or number.
+config:
+  # id: alertmanagerID
+  # icinga_hostname: Alertmanager
+  # icinga_url: https://icinga.internal:5665
+  # icinga_username: icinga-example-api-user
+  # icinga_password: icinga-example-api-password
+  # icinga_password_secret:
+  alertmanager_port: 8888
+  # alertmanager_bearer_token: generate one, e.g. `openssl rand -hex 32`
+  # alertmanager_bearer_token_secret:
+
+# Optional extra configuration
+# extraEnvVars:
+# - name: ALERTMANAGER_ICINGA_BRIDGE_LOGLEVEL
+#   value: "debug"            # one of debug, info, warn, error
+# - name: ALERTMANAGER_ICINGA_BRIDGE_ICINGA_INSECURE_TLS
+#   value: "false"
+# - name: ALERTMANAGER_ICINGA_BRIDGE_GC_INTERVAL
+#   value: "15m"
+# - name: ALERTMANAGER_ICINGA_BRIDGE_HEARTBEAT_INTERVAL
+#   value: "1m"
+# - name: ALERTMANAGER_ICINGA_BRIDGE_KEEP_FOR
+#   value: "168h"
+# - name: ALERTMANAGER_ICINGA_BRIDGE_SERVICE_TEMPLATE
+#   value: "generic-service"
+#
+# Custom CA: the variable takes a file PATH, not the PEM content.
+# Mount the certificate with extraVolumes/extraVolumeMounts (see below).
+# - name: ALERTMANAGER_ICINGA_BRIDGE_ICINGA_CA
+#   value: "/etc/icinga-ca/ca.crt"
+#
+# Note: the following options use the prefix ALERTMANAGER_BRIDGE_ (without ICINGA_).
+# Values are comma-separated label/annotation names; the first one found on an alert wins.
+# - name: ALERTMANAGER_BRIDGE_ICINGA_HOST_OBJECT_LABELS
+#   value: "icinga_use_host"
+# - name: ALERTMANAGER_BRIDGE_ICINGA_HOST_CHECK_LABELS
+#   value: "icinga_use_host_check"
+# - name: ALERTMANAGER_BRIDGE_ICINGA_HOST_ZONE_LABELS
+#   value: "icinga_use_zone"
+# - name: ALERTMANAGER_BRIDGE_ICINGA_HOST_TEMPLATE_LABELS
+#   value: "icinga_use_template"
+# - name: ALERTMANAGER_BRIDGE_NOTES_TEXT_ANNOTATIONS
+#   value: "description"
+# - name: ALERTMANAGER_BRIDGE_NOTES_URL_ANNOTATIONS
+#   value: "runbook_url"
+
+# Extra volumes for the alertmanager-icinga-bridge deployment. Optional.
+extraVolumes: []
+# - name: icinga-ca
+#   configMap:
+#     name: icinga-ca        # a ConfigMap with the key ca.crt
+
+# Extra volumeMounts for the alertmanager-icinga-bridge deployment. Optional.
+extraVolumeMounts: []
+# - name: icinga-ca
+#   mountPath: /etc/icinga-ca
+#   readOnly: true
+
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: ""
+  # Annotations to add to the service account
+  annotations: {}
+
+securityContext:
+  enabled: false
+  runAsUser: 999
+  fsGroup: 999
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
